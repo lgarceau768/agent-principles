@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const PORTABLE = new Set(["name", "description", "license", "compatibility", "metadata"]);
 const TRIGGER = /^(Apply|Use) when\b/;
-const DERIVED = "pstack@0.14.4";
+const DERIVED = new Set(["pstack@0.14.4", "pstack@0.15.51"]);
 
 // One entry per plugin in .claude-plugin/marketplace.json. `marker` names the
 // README block the plugin's tables are generated into.
@@ -87,8 +87,8 @@ function lintPlugin(plugin) {
       else if (fm.description.length > 1024) fail(where, "description exceeds 1024 characters");
       if (fm.license !== "MIT") fail(where, "license must be MIT");
       const meta = fm.metadata ?? {};
-      if (meta["derived-from"] !== undefined && meta["derived-from"] !== DERIVED)
-        fail(where, `derived-from must be ${DERIVED}`);
+      if (meta["derived-from"] !== undefined && !DERIVED.has(meta["derived-from"]))
+        fail(where, `derived-from must be one of ${[...DERIVED].join(", ")}`);
 
       // A relative link must resolve AND stay inside its own plugin, because
       // each plugin is installed on its own.
@@ -121,7 +121,7 @@ function render(plugin, skills) {
   const original = skills.filter((s) => !s.derived).length;
   const badges = [
     `<img alt="skills" src="https://img.shields.io/badge/skills-${skills.length}-6f42c1">`,
-    `<img alt="derived from pstack" src="https://img.shields.io/badge/derived%20from-pstack%200.14.4-555">`,
+    `<img alt="derived from pstack" src="https://img.shields.io/badge/derived%20from-pstack%200.14%E2%80%930.15-555">`,
     ...(original ? [`<img alt="original" src="https://img.shields.io/badge/original-${original}-2ea44f">`] : []),
   ];
   const groups = Object.entries(plugin.categories);

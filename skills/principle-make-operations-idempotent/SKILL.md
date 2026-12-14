@@ -27,3 +27,7 @@ Design operations so they converge to the correct state regardless of how many t
 3. Does re-execution converge to the same end state?
 
 If any answer is "it depends on what state was left behind," the operation needs a reconciliation step.
+
+**After an ambiguous failure, look before you redo.** A parse error on the output, a timeout, a worker that vanished mid-run, or two identical requests a second apart all leave the same question open: did the side effect land? Check first (is the PR open, is the row there, did the message send), then redo only what is missing. Retrying blind is how one comment becomes three.
+
+**Multi-stage pipelines resume.** A run that takes minutes or hours should detect which stages already finished and pick up from the first incomplete one, so a stray Ctrl-C costs nothing. It should also refuse to start a stage whose inputs are incomplete, such as a review nobody finished, instead of running on half the data.

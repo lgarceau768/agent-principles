@@ -19,6 +19,12 @@ The product is the experience. Every technical decision either helps or hurts it
 - Sweat the details (transitions, alignment, spacing, feedback, error states)
 - Tighten the core loop (every feature should serve the central workflow or get out of the way)
 
+For a UI, judge it by how little a first-time user must absorb:
+
+- Count the words and choices on each screen. Fewer is better; every label and option costs attention.
+- Disclose progressively. Show the one decision this screen needs and reveal the rest when it is asked for.
+- Start from a stock component library and established UX heuristics before inventing layout and copy. Familiar patterns cost the user nothing to learn.
+
 The user is whoever consumes the work. For a UI that is the end user. For a library or an internal API it is the colleague who imports it. The engineer who maintains the code next is a user too. Weigh their experience the same way, and explain impact from their seat.
 
 Foundations should serve the experience, not the other way around. Foundational thinking governs the *sequence* of work; this principle governs the *target*.

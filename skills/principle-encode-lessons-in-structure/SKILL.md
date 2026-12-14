@@ -23,6 +23,12 @@ When you catch yourself writing the same instruction a second time:
 
 **Pick the strongest rung.** When more than one mechanism would work, choose the strongest the situation allows (an unrepresentable state that cannot compile, then a lint or banned API that fails CI, then a canonical helper, then a runtime check), because agents copy whatever the surrounding code already does and a weaker guard becomes the next template.
 
+**Reach for the linter first.** A new check belongs in the existing linter (a built-in rule, a restricted-syntax pattern, a small inline rule) before a bespoke guard script. The linter already runs everywhere, and a one-off script is one more thing to wire up and forget.
+
+**A gate is an executable artifact wired into CI.** A gate that only runs when the model remembers to run it is a soft gate wearing a hard gate's label. If a check genuinely needs judgment, label it advisory instead of forcing it into a brittle script.
+
+**Two repos enforcing opposite rules means the convention was never decided.** Decide it once, write it down in one place, and make both linters agree.
+
 **A policy repeated at each call site is the same failure in code.** When the
 same check appears at the top of the third method — a permission test, an audit
 stamp, a tenancy filter — the instruction has simply been written three times in

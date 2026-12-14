@@ -14,7 +14,7 @@
     {
       "name": "lstack-skills",
       "source": "./plugins/lstack-skills",
-      "description": "Craft skills from LStack: test-first work, TypeScript, comment audits, and plain, human prose."
+      "description": "Craft skills: test-first work, TypeScript, comment audits, plain human prose, and prompts that need no follow-up."
     }
   ]
 }
