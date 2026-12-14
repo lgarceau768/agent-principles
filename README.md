@@ -1,18 +1,69 @@
 <div align="center">
 
-# 🧭 agent-principles
+<img src="docs/assets/hero.svg" alt="agent-principles: the house rules, kept in good order" width="100%">
 
-**Engineering principles and craft skills your coding agent loads exactly when the work calls for them.**
+<br>
 
 [![lint](https://github.com/lgarceau768/agent-principles/actions/workflows/lint.yml/badge.svg)](https://github.com/lgarceau768/agent-principles/actions/workflows/lint.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-orange)](https://agentskills.io)
-[![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-d97757)](#-install)
-[![Dependencies: none](https://img.shields.io/badge/dependencies-none-brightgreen)](scripts/lint.mjs)
+[![License: MIT](https://img.shields.io/badge/license-MIT-16181d?style=flat-square)](LICENSE)
+[![Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-16181d?style=flat-square)](https://agentskills.io)
+[![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-d97757?style=flat-square&logo=claude&logoColor=white)](#-install)
+[![Dependencies: none](https://img.shields.io/badge/dependencies-none-3fb950?style=flat-square)](scripts/lint.mjs)
+
+<h3><i>"The rules of the house, madam, are posted in the hall."</i></h3>
 
 [Install](#-install) · [Principles](#-agent-principles) · [Craft](#-lstack-skills) · [How it works](#%EF%B8%8F-how-it-works) · [Contributing](#-contributing)
 
 </div>
+
+---
+
+## 📜 Good evening
+
+**Engineering principles and craft skills your coding agent loads exactly when the work calls for them.**
+
+<table>
+<tr>
+<td width="33%" valign="top">
+
+### 🧭 Principles
+How to think about a problem: design, simplicity, verification, reliability, and working as an agent.
+
+</td>
+<td width="33%" valign="top">
+
+### 🧰 Craft
+How the work is written: test-first, TypeScript, comment audits, and plain prose.
+
+</td>
+<td width="33%" valign="top">
+
+### 🎯 Loaded on demand
+Each skill carries an "Apply when…" trigger, so your context stays small and the advice arrives when it is relevant.
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+### 🔌 Portable
+Each file uses only the five portable frontmatter fields, so it loads unchanged in any Agent Skills host.
+
+</td>
+<td valign="top">
+
+### 🧪 Linted
+`node scripts/lint.mjs` checks every skill and that this README is current. CI runs it on every push and pull request.
+
+</td>
+<td valign="top">
+
+### 📦 No dependencies
+The lint script needs nothing beyond Node.
+
+</td>
+</tr>
+</table>
 
 ---
 
@@ -290,3 +341,28 @@ CI runs the same check on every push and pull request.
 
 [MIT](LICENSE). The derived material also carries pstack's MIT notice, in
 [NOTICE.md](NOTICE.md).
+
+---
+
+## 🏰 The household
+
+<sub>Every tool in the manor, and who keeps what.</sub>
+
+| | Staff | Keeps |
+|---|---|---|
+| 🎩 | [alfred](https://github.com/lgarceau768/alfred) · the Butler | every AI tool pointed at the right gateway and models |
+| 🤓 | [four·eyes](https://github.com/lgarceau768/four-eyes-review) · the Reader | a second pair of eyes on every pull request |
+| 🔦 | [snyk-round](https://github.com/lgarceau768/snyk-round-main) · the Night Watchman | the weekly dependency-fix rounds |
+| 🦇 | [sonar-round](https://github.com/lgarceau768/sonar-round) · the Bat | the SonarQube backlog, burned down by campaign |
+| 🧙 | [wiz-round](https://github.com/lgarceau768/wiz-round) · the House Wizard | Wiz findings, fixed and proven |
+| 🧭 | [test·scout](https://github.com/lgarceau768/test-scout) · the Scout | "how do I test this best?", answered with four eyes |
+| 🧑‍🍳 | [qip-data](https://github.com/lgarceau768/qip-data) · the Cook | lower-env test data, previewed before it's served |
+| 🧮 | [tool-metrics](https://github.com/lgarceau768/tool-metrics) · the Steward | the ledger of what every tool actually saved |
+| 📜 | [**agent-principles**](https://github.com/lgarceau768/agent-principles) · the Governess | the house rules every agent loads |
+| ☎️ | [qip-mcp-server](https://github.com/lgarceau768/qip-mcp-server) · the Operator | the switchboard between agents and the QIP workspace |
+| 👔 | [qip-agentic-tools](https://github.com/lgarceau768/qip-agentic-tools) · the Valet | each agent's skills and configs |
+| 🗺️ | [qip-ai](https://github.com/lgarceau768/qip-ai) · the Estate Map | how the QIP AI tooling fits together |
+| 🍎 | [household-report-card](https://github.com/lgarceau768/household-report-card) · the Schoolmaster | the household's monthly grade |
+| 🏹 | [mc-agents](https://github.com/lgarceau768/mc-agents) · the Gamekeeper | bug hunts on the far estate |
+
+<div align="center"><br><sub>📜 <i>"Do mind the rules on your way out."</i> 📜</sub></div>
