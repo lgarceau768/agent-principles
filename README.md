@@ -182,9 +182,9 @@ lean on principles from the other plugin, so the two work best together.
 
 <!-- lstack-skills:begin -->
 <p>
-  <img alt="skills" src="https://img.shields.io/badge/skills-7-6f42c1">
+  <img alt="skills" src="https://img.shields.io/badge/skills-8-6f42c1">
   <img alt="derived from pstack" src="https://img.shields.io/badge/derived%20from-pstack%200.14.4-555">
-  <img alt="original" src="https://img.shields.io/badge/original-1-2ea44f">
+  <img alt="original" src="https://img.shields.io/badge/original-2-2ea44f">
 </p>
 
 | | Group | What it's about |
@@ -210,6 +210,7 @@ lean on principles from the other plugin, so the two work best together.
 |---|---|---|
 | **[Bro](plugins/lstack-skills/skills/bro/SKILL.md)** | Say it again, plainly, without softening anything. | The last reply was thick with jargon. |
 | **[Fit the channel](plugins/lstack-skills/skills/fit-the-channel/SKILL.md)** 🆕 | Size each message for its reader and slot, then cut it in half. | A draft is longer or more technical than its reader needs. |
+| **[Prompt craft](plugins/lstack-skills/skills/prompt-craft/SKILL.md)** 🆕 | Write the prompt so the follow-up corrections never have to be sent. | You are about to hand a task to a subagent, a workflow, a routine or a fresh session. |
 | **[Technical writing](plugins/lstack-skills/skills/technical-writing/SKILL.md)** | Writing a tired engineer understands on the first read. | Writing docs, records, PR descriptions, or commit messages. |
 | **[Unslop](plugins/lstack-skills/skills/unslop/SKILL.md)** | Strip the AI tells out of prose and put a human voice back in. | Writing anything a person will read: PRs, commits, READMEs, replies. |
 <!-- lstack-skills:end -->

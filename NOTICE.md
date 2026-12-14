@@ -28,7 +28,7 @@ grep -rl --include=SKILL.md "derived-from: pstack@0.14.4" skills/ plugins/
 
 A skill without that marking was written for this repository: as of the
 second round, `principle-authorize-before-you-look-up`, 22 more
-`principle-*` skills, and `fit-the-channel`. A derived
+`principle-*` skills, `fit-the-channel` and `prompt-craft`. A derived
 skill's `references/` files are covered by its `SKILL.md`.
 
 Both plugins carry derived material: `agent-principles` (under `skills/`) and
