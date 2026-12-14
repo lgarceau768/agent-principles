@@ -32,7 +32,7 @@ marked `derived-from: pstack@0.15.51`. The "deeper, not bigger" section of
 `prompt-craft` comes from pstack's `sharpen` playbook.
 
 A skill without that marking was written for this repository: as of the
-second round, `principle-authorize-before-you-look-up`, 22 more
+second round, `principle-authorize-before-you-look-up`, 23 more
 `principle-*` skills, `fit-the-channel` and `prompt-craft`. A derived
 skill's `references/` files are covered by its `SKILL.md`.
 

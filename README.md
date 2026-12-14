@@ -78,9 +78,9 @@ How to think about a class of problem.
 
 <!-- skills:begin -->
 <p>
-  <img alt="skills" src="https://img.shields.io/badge/skills-47-6f42c1">
+  <img alt="skills" src="https://img.shields.io/badge/skills-48-6f42c1">
   <img alt="derived from pstack" src="https://img.shields.io/badge/derived%20from-pstack%200.14%E2%80%930.15-555">
-  <img alt="original" src="https://img.shields.io/badge/original-23-2ea44f">
+  <img alt="original" src="https://img.shields.io/badge/original-24-2ea44f">
 </p>
 
 | | Group | What it's about |
@@ -155,6 +155,7 @@ How to think about a class of problem.
 | **[Measure cost on adversarial inputs](skills/principle-measure-cost-on-adversarial-inputs/SKILL.md)** 🆕 | Time regex and scanner changes on hostile inputs, because tests only check answers. | A diff touches a regex, a scanner loop or per-line work on big inputs. |
 | **[Models propose code verifies](skills/principle-models-propose-code-verifies/SKILL.md)** 🆕 | Let the model draft; let code check every claim against the source before anyone relies on it. | A model's summary, extraction, or draft will be stored or shown. |
 | **[Operable unattended loops](skills/principle-operable-unattended-loops/SKILL.md)** 🆕 | A loop that runs without you needs controls, self-cleanup, explicit signals, and a status answer. | You build or run a loop, drain, or daemon, or someone asks for its status or ETA. |
+| **[Pin identity per workspace](skills/principle-pin-identity-per-workspace/SKILL.md)** 🆕 | Map which account, profile and gateway each workspace uses; pin it per call. | A machine has two accounts for one tool, or a call 404s that should not. |
 | **[Preview then apply](skills/principle-preview-then-apply/SKILL.md)** 🆕 | Preview the exact change with a fingerprint; apply only what was previewed and confirmed. | You are about to write, delete, or repair data that other people also use. |
 | **[Scope credentials to one consumer](skills/principle-scope-credentials-to-one-consumer/SKILL.md)** 🆕 | Each secret reaches exactly one consumer, and nothing sensitive leaves in what you publish. | You wire up a token or key, or you are about to publish something drawn from private work. |
 | **[Separate before serializing shared state](skills/principle-separate-before-serializing-shared-state/SKILL.md)** | Give each writer its own target before reaching for locks. | Concurrent actors might write the same file, key, or branch. |
