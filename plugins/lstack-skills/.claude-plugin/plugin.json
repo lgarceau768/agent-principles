@@ -1,6 +1,6 @@
 {
   "name": "lstack-skills",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Craft skills from LStack: test-first work, TypeScript, comment audits, and plain, human prose.",
   "author": { "name": "Luke Garceau", "url": "https://github.com/lgarceau768" },
   "homepage": "https://github.com/lgarceau768/agent-principles",

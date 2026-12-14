@@ -26,3 +26,10 @@ The human supervises asynchronously. Agents must stay unblocked: make reasonable
 - **Irreversible actions** (force-push, delete production data, send external messages) still require confirmation.
 - **Reversible actions** (write code, edit notes, split tasks) should proceed without blocking.
 - **Product direction** comes from the human; *execution* should not block.
+- **Live shared environments are irreversible by default.** A cloud write, deploy, merge, workflow dispatch or production database change counts as irreversible even when it looks like harmless plumbing. Preview it first ([Preview Then Apply](../principle-preview-then-apply/SKILL.md)), and prefer a capability the agent simply lacks over a rule it must remember ([Enforce Capabilities Structurally](../principle-enforce-capabilities-structurally/SKILL.md)).
+- **One answer is not blanket approval.** A yes to one step covers that step. It does not cover the next five writes in the sequence, or a different question than the one asked.
+
+**When a decision is genuinely needed:**
+1. Batch the open questions into one durable place the human answers on their own time: a decision file, a PR comment, a status page. Give each a recommended option.
+2. Keep working on everything those answers do not block.
+3. When the human says "answered, continue", read that place and proceed. Do not ask the same questions again in chat.

@@ -19,3 +19,10 @@ When concurrent actors might share mutable state, first ask whether they truly n
 1. **Identify shared mutable state** (files both read and write, branches both push to, APIs both define and consume).
 2. **Default: eliminate the shared write target.** Ask: do these actors need one canonical object, or are they publishing independent facts? Give each actor its own owned file, key, branch, or state directory, and merge only at the read/reporting boundary. Two workers writing their own `lastX` field into one `state.json` is still shared mutation; `indexer-state.json` + `metrics-state.json` is not.
 3. **Only when one shared write target is a real invariant, serialize access structurally** (lockfiles, sequential phases, single-writer actor, or atomic compare-and-swap). Treat "we need a lock" as a design smell to check, not as the default answer.
+
+**Sibling runs share more than you think.** Parallel loops and agents on one machine share `/tmp`, fixture files, logs, worktrees, and any checkout a running daemon is using. Separate them the same way:
+- Give each run its own scratch path, created once and captured in a variable. Delete only that path; never glob-delete a shared directory.
+- Reset fixtures at the start of each run instead of trusting the last run's leftovers.
+- Keep verification commands read-only, so a check from one run cannot disturb another.
+- To change code a daemon is running from, work in a worktree or fresh branch, then restart the daemon on the result.
+- Never mutate a checkout, config home or environment you do not own. Work in a copy, point tools at a scratch home, and confirm the original is unchanged.

@@ -26,8 +26,9 @@ So the derived set is a grep rather than a list that can go stale:
 grep -rl --include=SKILL.md "derived-from: pstack@0.14.4" skills/ plugins/
 ```
 
-A skill without that marking was written for this repository.
-`principle-authorize-before-you-look-up` is the only one so far. A derived
+A skill without that marking was written for this repository: as of the
+second round, `principle-authorize-before-you-look-up`, 22 more
+`principle-*` skills, and `fit-the-channel`. A derived
 skill's `references/` files are covered by its `SKILL.md`.
 
 Both plugins carry derived material: `agent-principles` (under `skills/`) and
@@ -39,6 +40,9 @@ catches the mistake it was written for, and `tdd` gained "Attack the Assertion
 You Just Wrote". `no-comments` was rewritten so a generic reviewing subagent and
 implementer, not pstack's named persona, do the read and the deletions. One
 word in `unslop`'s abstract-metaphor list was swapped out for another. The
+second round added short sections to ten derived skills (among them
+`prove-it-works`, `never-block-on-the-human` and `tdd`), drawn from the
+author's own sessions. The
 licence applies either way.
 
 ## MIT License (pstack)

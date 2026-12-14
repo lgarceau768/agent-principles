@@ -82,3 +82,14 @@ went red. A guard test nobody has seen fail is a guard test nobody has tested.
 The strongest proof is a deterministic script that re-runs the same comparison, not a one-time eyeball. Write the script, run it, and keep its output as an artifact a reviewer can re-run instead of trusting your word. A script comparing the old and new compiled output catches what a glance misses.
 
 Keep the artifact visible for the human. Commit it only for large or complex work where the trail has to be auditable later, like a big port or migration. Most work just needs it visible, not committed.
+
+## Evidence someone else will act on
+
+When your evidence is what a reviewer will use to merge or approve, hold it to a few more rules:
+
+- **Cross-check through a second channel.** "The screen said saved" and "the endpoint returned 200" are each one witness, and either can be wrong. Confirm the effect where it lands: read the row back, fetch the record, list the file.
+- **Every evidence record says what was not checked.** Leave that line non-empty. If you truly checked everything, name the paths you exercised so the reader can see the edge of the claim.
+- **For UI, drive a real browser against the running instance** before you ask the human to look. Leave a screenshot from the passing run too, for a reader who will not rerun it.
+- **Check the copy that actually serves.** The deployed build, the installed binary, the process on the port. Source that is right while a stale copy runs proves nothing about what users get.
+- **Quote a range, a command and its exit status.** "Tests pass" is a summary; `<command> at <commit range>, exit 0` is evidence.
+- **A mutation kill counts only where it ran.** It covers that exact site, operand and assertion at that commit. Mutate each guarded site separately, and rerun at the head under review after any new push.

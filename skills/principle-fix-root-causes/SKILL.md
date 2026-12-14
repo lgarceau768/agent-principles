@@ -22,6 +22,9 @@ When debugging, do not paper over symptoms. Trace every problem to its root caus
 - If a workaround needs a paragraph-long comment to justify it, the code is wrong (fix the code, not the comment)
 - Check for the pattern, not just the instance (grep for the same pattern, fix all instances)
 - When stuck, instrument. Don't guess (add logging, read the actual error)
+- After the patch works, name the change that introduced the failure. Diff against the last known good version and point to the commit or config change.
+- Leave a local repro (a test, a script, a command) so the next person can see the failure without the original setup
+- When the same bug shape could exist elsewhere, see [Fix the Whole Class](../principle-fix-the-whole-class/SKILL.md)
 
 **Restart bugs: suspect state before code**
 

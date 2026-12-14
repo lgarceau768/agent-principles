@@ -20,3 +20,9 @@ The context window is finite and non-renewable within a session. Every token tha
 - **Don't read what you won't use.** Read selectively based on relevance. If a file isn't needed for the current task, skip it.
 - **Keep frequently used content inline.** Templates and references used on every invocation belong in the skill file, not in separate files that cost a read each time.
 - **Size phases and cap scope.** Limit files per phase, set turn budgets, account for mechanism costs.
+
+**The always-loaded side:**
+- **Give always-loaded instruction files a hard size budget.** They are paid for on every turn of every session. Demotion to a skill is the default.
+- **Promote a rule into them only after a recorded miss**: a case where the skill was available and the agent did not apply it.
+- **Count tool schemas.** Every connected tool server's schemas cost prompt tokens, even when the server fails auth and none of its tools work. Disconnect what you do not use.
+- **Keep the prompt prefix stable.** Changing the system prompt, tool list or early instructions mid-session invalidates the cache and makes every later turn cost full price.
