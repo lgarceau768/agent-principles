@@ -58,6 +58,11 @@ is often more interesting than what was reported.
 If a claim cannot be checked at all, say so plainly ("unverified") rather than
 holding the work or repeating it as fact.
 
+**Agent-written summaries count too.** A subagent's report, a compaction
+summary of earlier work, and a "tests pass" line in a worker's reply are
+claims made by a model. Check the ones that matter from outside the model,
+against the repo, the CI run or the data, before you build on them.
+
 ## The test
 
 For each claim your next action or message depends on, you can name the source

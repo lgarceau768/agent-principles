@@ -78,8 +78,8 @@ How to think about a class of problem.
 
 <!-- skills:begin -->
 <p>
-  <img alt="skills" src="https://img.shields.io/badge/skills-44-6f42c1">
-  <img alt="derived from pstack" src="https://img.shields.io/badge/derived%20from-pstack%200.14.4-555">
+  <img alt="skills" src="https://img.shields.io/badge/skills-47-6f42c1">
+  <img alt="derived from pstack" src="https://img.shields.io/badge/derived%20from-pstack%200.14%E2%80%930.15-555">
   <img alt="original" src="https://img.shields.io/badge/original-23-2ea44f">
 </p>
 
@@ -126,11 +126,13 @@ How to think about a class of problem.
 
 | Skill | The idea | Reach for it when… |
 |---|---|---|
+| **[Attack the premise](skills/principle-attack-the-premise/SKILL.md)** | After two failed fixes, test the assumption they share, not a third fix. | A second fix built on the same idea has just failed the same check. |
 | **[Build the lever](skills/principle-build-the-lever/SKILL.md)** | Write the codemod or script instead of doing it by hand. | The work is more than a couple of obvious edits. |
 | **[Characterize before you change](skills/principle-characterize-before-you-change/SKILL.md)** 🆕 | Pin what the code does now, with a test that runs it, before you change it. | The suite is green but nothing executes the lines you are about to edit. |
 | **[Design guards people keep on](skills/principle-design-guards-people-keep-on/SKILL.md)** 🆕 | Build guards clear and quiet enough that nobody switches them off. | You add a blocking check, or you are about to use a skip flag. |
 | **[Done means converged everywhere](skills/principle-done-means-converged-everywhere/SKILL.md)** 🆕 | Merged on one branch is not done; done is every copy of the change caught up. | You are about to say a change is shipped or merged. |
 | **[Encode lessons in structure](skills/principle-encode-lessons-in-structure/SKILL.md)** | Turn a repeated instruction into a lint, a check, or a script. | You catch yourself giving the same correction twice. |
+| **[Explain the number](skills/principle-explain-the-number/SKILL.md)** | Know what bounds a measured number and what else it could be measuring. | You are about to quote a speedup, latency, throughput or eval score. |
 | **[Fix root causes](skills/principle-fix-root-causes/SKILL.md)** | Reproduce, ask why until you reach the cause, and fix it there. | Debugging, especially when a nil check would make it go away. |
 | **[Fix the whole class](skills/principle-fix-the-whole-class/SKILL.md)** 🆕 | Fixing one instance of a bug leaves its siblings; fix the class and its source. | Your diff patches one handler that has near-identical neighbours. |
 | **[Freeze the yardstick](skills/principle-freeze-the-yardstick/SKILL.md)** 🆕 | Fix the grader, the held-out set and your prediction before you look at results. | You are about to run a benchmark, eval or comparison and say what improved. |
@@ -138,6 +140,7 @@ How to think about a class of problem.
 | **[Prove it works](skills/principle-prove-it-works/SKILL.md)** | Check the real artifact, and show each guard test failing on purpose. | You are about to say “done”. |
 | **[Refute before you repeat](skills/principle-refute-before-you-repeat/SKILL.md)** 🆕 | A report is a pointer to evidence. Try to disprove it before you act on it or pass it on. | A short claim is about to drive a fix or go into a comment. |
 | **[Sequence verifiable units](skills/principle-sequence-verifiable-units/SKILL.md)** | Small steps that each end green, ordered so the history proves itself. | Running a sweep or migration, or stacking commits and PRs. |
+| **[Test behavior not implementation](skills/principle-test-behavior-not-implementation/SKILL.md)** | Assert what callers observe; survive refactors, fail on real breakage. | You write, change or decide whether to keep a test. |
 | **[Verify the verifier](skills/principle-verify-the-verifier/SKILL.md)** 🆕 | A clean result counts only after you've shown the check could fail. | A check says zero failures, nothing found, or fixed, and you're about to quote it. |
 
 ### 🛡️ Reliability and security
@@ -183,7 +186,7 @@ lean on principles from the other plugin, so the two work best together.
 <!-- lstack-skills:begin -->
 <p>
   <img alt="skills" src="https://img.shields.io/badge/skills-8-6f42c1">
-  <img alt="derived from pstack" src="https://img.shields.io/badge/derived%20from-pstack%200.14.4-555">
+  <img alt="derived from pstack" src="https://img.shields.io/badge/derived%20from-pstack%200.14%E2%80%930.15-555">
   <img alt="original" src="https://img.shields.io/badge/original-2-2ea44f">
 </p>
 
@@ -258,7 +261,7 @@ original (🆕). Their "Where it comes from" sections describe each incident in
 general terms, with no project, client or person named.
 
 Most are derived from [pstack](https://github.com/cursor/plugins/tree/main/pstack)
-v0.14.4 by Lauren Tan (MIT), and several have been extended since: `tdd` gained
+v0.14.4 by Lauren Tan (MIT), with three principles ported later from v0.15.51, and several have been extended since: `tdd` gained
 "Attack the assertion you just wrote", and `prove-it-works` gained the guard-test
 section. Each derived
 skill names its source in its own frontmatter, so the attribution travels with

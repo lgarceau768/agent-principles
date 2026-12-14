@@ -56,6 +56,16 @@ send it.
 Not every prompt needs all eight. A one-line question needs the goal and
 "take no action". A long unattended run needs all of them.
 
+## Deeper, not bigger
+
+Before you send a prompt for work that matters, ask what a top professional
+in the field would do that the prompt does not ask for, what raw material they
+would start from, which methods and tools they would use, and what (other than
+the agent or you) would show the result is right. Rewrite the prompt to ask
+for that. Have it prototype any choice an experiment can settle, and leave
+product and preference choices to the human. This step comes from pstack's
+`sharpen` playbook.
+
 ## Boundaries
 
 **Do not pad.** Each line should prevent a specific wrong turn. A paragraph

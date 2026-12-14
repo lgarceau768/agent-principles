@@ -7,7 +7,7 @@ This repository contains material derived from **pstack**.
 | **Project** | pstack |
 | **Author** | Lauren Tan |
 | **Licence** | MIT |
-| **Version read** | v0.14.4 |
+| **Version read** | v0.14.4; v0.15.51 for the three principles listed below |
 | **URL** | https://github.com/cursor/plugins/tree/main/pstack |
 
 ## Which files are derived
@@ -23,8 +23,13 @@ metadata:
 So the derived set is a grep rather than a list that can go stale:
 
 ```bash
-grep -rl --include=SKILL.md "derived-from: pstack@0.14.4" skills/ plugins/
+grep -rl --include=SKILL.md "derived-from: pstack@" skills/ plugins/
 ```
+
+`principle-attack-the-premise`, `principle-explain-the-number` and
+`principle-test-behavior-not-implementation` were ported from v0.15.51 and are
+marked `derived-from: pstack@0.15.51`. The "deeper, not bigger" section of
+`prompt-craft` comes from pstack's `sharpen` playbook.
 
 A skill without that marking was written for this repository: as of the
 second round, `principle-authorize-before-you-look-up`, 22 more
