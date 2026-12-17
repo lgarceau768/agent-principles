@@ -15,6 +15,11 @@ h1 em{font-style:normal;background:linear-gradient(90deg,var(--o),var(--y));-web
 .chip{border:1px solid #ffffff2a;background:#ffffff0d;border-radius:99px;padding:.3em .9em;font-size:.7em;backdrop-filter:blur(6px)}
 .chip b{color:var(--c,var(--o))}
 .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1em;margin-top:.6em}
+.cards.five{grid-template-columns:repeat(5,1fr);gap:.9em}.cards.three{grid-template-columns:repeat(3,1fr)}.cards.two{grid-template-columns:repeat(2,1fr)}
+.card h3 small{font:700 .55em ui-monospace,Menlo,monospace;color:var(--c);border:1px solid currentColor;border-radius:99px;padding:.1em .55em;vertical-align:middle;margin-left:.3em}
+.pfs{display:grid;gap:.55em;margin-top:.3em}
+.pf{display:grid;grid-template-columns:1fr auto 1fr 13em;gap:.8em;align-items:center;background:#ffffff0d;border:1px solid #ffffff1f;border-left:4px solid var(--c);border-radius:12px;padding:.5em .9em;font-size:.56em}
+.pf .bad{color:var(--mut)}.pf .ar{color:var(--c)}.pf code{font:.85em ui-monospace,Menlo,monospace;color:var(--c);text-align:right}
 .card{background:linear-gradient(160deg,#ffffff12,#ffffff05);border:1px solid #ffffff1f;border-radius:20px;padding:1.1em 1em 1em;color:var(--c);box-shadow:0 10px 40px #0006}
 .card h3{margin:.5em 0 .2em;font-size:1em;color:var(--fg)}
 .card p{margin:0 0 .8em;font-size:.62em;color:var(--mut);line-height:1.35}
@@ -45,19 +50,53 @@ h1 em{font-style:normal;background:linear-gradient(90deg,var(--o),var(--y));-web
 
 <section class="on">
   <div class="k">agent-principles</div>
-  <h1>Writing code is cheap.<br><em>Knowing it works</em> is not.</h1>
-  <p class="sub">61 short skills your coding agent loads exactly when the work calls for them. One line to install on opencode.</p>
-  <div class="chips"><span class="chip" style="--c:var(--t)"><b>Prove</b> it</span><span class="chip" style="--c:var(--y)"><b>Rehearse</b> it</span><span class="chip" style="--c:var(--v)"><b>Delegate</b> it</span><span class="chip" style="--c:var(--o)"><b>Say it</b> once</span></div>
+  <h1>The house rules for<br><em>your coding agent</em></h1>
+  <p class="sub">61 short skills it loads exactly when the work calls for them. Five habits of thought, plus the craft of writing code and prose.</p>
+  <div class="chips"><span class="chip" style="--c:var(--t)"><b>Think</b> before building</span><span class="chip" style="--c:var(--y)"><b>Prove</b> it works</span><span class="chip" style="--c:var(--v)"><b>Delegate</b> well</span><span class="chip" style="--c:var(--o)"><b>Write</b> plainly</span></div>
 </section>
 
 <section>
-  <div class="k">Four habits</div>
-  <h1>What the agent does <em>differently</em></h1>
-  <div class="cards">
-    <div class="card" style="--c:var(--t)"><svg viewBox="0 0 48 48" width="56" height="56" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 25l10 10L40 13" /></svg><h3>Prove it</h3><p>Run the real thing. Show the check can fail before you trust it.</p><div class="sk"><span>prove-it-works</span><span>verify-the-verifier</span><span>verify-from-a-clean-room</span></div></div>
-    <div class="card" style="--c:var(--y)"><svg viewBox="0 0 48 48" width="56" height="56" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 24a14 14 0 0 1 24-9l5 5M38 24a14 14 0 0 1-24 9l-5-5"/><path d="M39 10v10H29M9 38V28h10"/></svg><h3>Rehearse it</h3><p>Run the live sequence once in a disposable copy. Keep the recording.</p><div class="sk"><span>rehearse-the-live-run</span><span>independent-adversarial-review</span></div></div>
-    <div class="card" style="--c:var(--v)"><svg viewBox="0 0 48 48" width="56" height="56" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="10" r="4"/><circle cx="11" cy="38" r="4"/><circle cx="24" cy="38" r="4"/><circle cx="37" cy="38" r="4"/><path d="M24 14v8M24 22L11 34M24 22v12M24 22l13 12"/></svg><h3>Delegate it</h3><p>Fan out independent or bulky work. Cheap models build, strong models judge.</p><div class="sk"><span>delegate-by-shape</span><span>match-the-model-to-the-role</span></div></div>
-    <div class="card" style="--c:var(--o)"><svg viewBox="0 0 48 48" width="56" height="56" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 38l2-9L33 10l5 5-19 19-7 4z"/><path d="M29 14l5 5"/></svg><h3>Say it once</h3><p>A repeated correction becomes a standing note, or better, a check.</p><div class="sk"><span>write-it-down-once</span><span>encode-lessons-in-structure</span></div></div>
+  <div class="k">The problem</div>
+  <h1>Agents fail in <em>familiar ways</em></h1>
+  <div class="pfs">
+    <div class="pf" style="--c:var(--t)"><div class="bad">Says “done”. The check never could have failed.</div><div class="ar">→</div><div class="fix">Show the check failing on purpose first.</div><code>verify-the-verifier</code></div>
+    <div class="pf" style="--c:var(--y)"><div class="bad">Builds a third layer for a one-line need.</div><div class="ar">→</div><div class="fix">Delete first. Write the least code that works.</div><code>laziness-protocol</code></div>
+    <div class="pf" style="--c:var(--o)"><div class="bad">Fixes one handler. Its five twins stay broken.</div><div class="ar">→</div><div class="fix">Fix the class, and its source.</div><code>fix-the-whole-class</code></div>
+    <div class="pf" style="--c:var(--v)"><div class="bad">Burns context on bulk output, then loses the thread.</div><div class="ar">→</div><div class="fix">Fan out bulky work. Keep judgment local.</div><code>delegate-by-shape</code></div>
+    <div class="pf" style="--c:var(--t)"><div class="bad">Retries leave half-applied state or leak who exists.</div><div class="ar">→</div><div class="fix">Idempotent steps. Authorize before lookup.</div><code>make-operations-idempotent</code></div>
+    <div class="pf" style="--c:var(--o)"><div class="bad">You correct it the same way every week.</div><div class="ar">→</div><div class="fix">Write it down once. Better: make it a check.</div><code>write-it-down-once</code></div>
+  </div>
+</section>
+
+<section>
+  <div class="k">Principles · 53 skills</div>
+  <h1>Five themes, <em>one idea each</em></h1>
+  <div class="cards five">
+    <div class="card" style="--c:var(--t)"><svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="14" height="14" rx="2"/><rect x="26" y="8" width="14" height="14" rx="2"/><rect x="8" y="26" width="14" height="14" rx="2"/><path d="M33 26v14M26 33h14"/></svg><h3>Design <small>10</small></h3><p>Shape the code before you write it.</p><div class="sk"><span>model-the-domain</span><span>boundary-discipline</span><span>probe-the-seam</span></div></div>
+    <div class="card" style="--c:var(--y)"><svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="34" r="5"/><circle cx="12" cy="14" r="5"/><path d="M16 17l22 17M16 31L38 14"/></svg><h3>Simplicity <small>5</small></h3><p>Less code, fewer layers, smaller diffs.</p><div class="sk"><span>subtract-before-you-add</span><span>minimize-reader-load</span><span>trace-every-hunk-to-the-ask</span></div></div>
+    <div class="card" style="--c:var(--o)"><svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 25l10 10L40 13" /></svg><h3>Verification <small>18</small></h3><p>Know it works. Leave proof a reviewer can rerun.</p><div class="sk"><span>prove-it-works</span><span>verify-the-verifier</span><span>rehearse-the-live-run</span></div></div>
+    <div class="card" style="--c:var(--v)"><svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6l15 5v11c0 9-6 16-15 20C15 38 9 31 9 22V11z"/></svg><h3>Reliability and security <small>11</small></h3><p>Correct under retries, races and hostile callers.</p><div class="sk"><span>preview-then-apply</span><span>unknown-is-not-green</span><span>every-paid-resource-has-a-teardown</span></div></div>
+    <div class="card" style="--c:var(--t)"><svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="15" width="30" height="22" rx="5"/><path d="M24 15V8M17 26v3M31 26v3"/><circle cx="24" cy="7" r="2"/></svg><h3>Working as an agent <small>9</small></h3><p>Spend context and the human's attention carefully.</p><div class="sk"><span>brief-a-cold-reader</span><span>match-the-model-to-the-role</span><span>never-block-on-the-human</span></div></div>
+  </div>
+  <p class="note">Plus <b>lstack-skills</b>: 8 craft skills for how the work is written.</p>
+</section>
+
+<section>
+  <div class="k">Craft · 8 skills</div>
+  <h1>How the work is <em>written</em></h1>
+  <div class="cards two">
+    <div class="card" style="--c:var(--y)"><svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 14L8 24l10 10M30 14l10 10-10 10"/></svg><h3>Code</h3><p>Tests that can fail, types that mean something, no comments as crutches.</p><div class="sk"><span>tdd</span><span>no-comments</span><span>typescript-best-practices</span></div></div>
+    <div class="card" style="--c:var(--o)"><svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12h30M9 22h30M9 32h18"/></svg><h3>Prose</h3><p>Text a tired engineer reads once and understands.</p><div class="sk"><span>technical-writing</span><span>unslop</span><span>fit-the-channel</span><span>prompt-craft</span><span>bro</span></div></div>
+  </div>
+</section>
+
+<section>
+  <div class="k">Spotlight · the biggest group</div>
+  <h1>Verification is the <em>scarce part</em></h1>
+  <div class="cards three">
+    <div class="card" style="--c:var(--t)"><svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 25l10 10L40 13" /></svg><h3>Prove it</h3><p>Run the real artifact. Show each guard test failing on purpose.</p><div class="sk"><span>prove-it-works</span><span>verify-the-verifier</span><span>verify-from-a-clean-room</span></div></div>
+    <div class="card" style="--c:var(--y)"><svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 24a14 14 0 0 1 24-9l5 5M38 24a14 14 0 0 1-24 9l-5-5"/><path d="M39 10v10H29M9 38V28h10"/></svg><h3>Rehearse it</h3><p>Run the live sequence once, privately, and keep the recording.</p><div class="sk"><span>rehearse-the-live-run</span><span>characterize-before-you-change</span></div></div>
+    <div class="card" style="--c:var(--v)"><svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="10" r="4"/><circle cx="11" cy="38" r="4"/><circle cx="24" cy="38" r="4"/><circle cx="37" cy="38" r="4"/><path d="M24 14v8M24 22L11 34M24 22v12M24 22l13 12"/></svg><h3>Attack it</h3><p>Reviewers without your context each break the change from one angle.</p><div class="sk"><span>independent-adversarial-review</span><span>refute-before-you-repeat</span><span>budget-the-reviewers-attention</span></div></div>
   </div>
 </section>
 
@@ -86,11 +125,12 @@ h1 em{font-style:normal;background:linear-gradient(90deg,var(--o),var(--y));-web
 
 <section>
   <div class="k">Try it live</div>
-  <h1>Make it <em>prove</em> something</h1>
+  <h1>Pick a skill. <em>Watch it work.</em></h1>
   <div class="prompts">
     <div class="pr" style="--c:var(--t)"><code>@principle-prove-it-works</code><span>Add a guard: discount never above 100%. Watch it break the code on purpose.</span></div>
-    <div class="pr" style="--c:var(--v)"><code>@principle-delegate-by-shape</code><span>Fix these 5 tickets. Does it fan out, or keep it local, and say why?</span></div>
-    <div class="pr" style="--c:var(--y)"><code>@principle-rehearse-the-live-run</code><span>Plan the rehearsal for tomorrow's demo.</span></div>
+    <div class="pr" style="--c:var(--y)"><code>@principle-subtract-before-you-add</code><span>Add retry to this client. What does it delete first?</span></div>
+    <div class="pr" style="--c:var(--v)"><code>@principle-delegate-by-shape</code><span>Fix these 5 tickets. Fan out or keep local, and why?</span></div>
+    <div class="pr" style="--c:var(--o)"><code>@unslop</code><span>Rewrite this PR description so it reads like a person wrote it.</span></div>
   </div>
   <div class="url">github.com/lgarceau768/agent-principles</div>
 </section>
