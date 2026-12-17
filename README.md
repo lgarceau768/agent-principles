@@ -94,7 +94,8 @@ The marketplace holds two plugins. Install either, or both:
 Writing code is cheap now. Knowing it works is not. The ✅ [Verification](#-verification) group
 is the centre of this repo: prove the real artifact, show a check can fail before you trust it,
 rehearse the live run, test setup from a clean machine, and hand the reviewer a budget instead of
-a wall of diff. See the [Zoom walkthrough](docs/zoom.md) for a ten-minute tour.
+a wall of diff. The 🤖 [agents](#-working-as-an-agent) group covers how to delegate: when to fan out,
+and which model fills which role. See the [Zoom walkthrough](docs/zoom.md) for a ten-minute tour.
 
 ## 🚀 Install
 
@@ -172,9 +173,9 @@ How to think about a class of problem.
 
 <!-- skills:begin -->
 <p>
-  <img alt="skills" src="https://img.shields.io/badge/skills-51-6f42c1">
+  <img alt="skills" src="https://img.shields.io/badge/skills-53-6f42c1">
   <img alt="derived from pstack" src="https://img.shields.io/badge/derived%20from-pstack%200.14%E2%80%930.15-555">
-  <img alt="original" src="https://img.shields.io/badge/original-27-2ea44f">
+  <img alt="original" src="https://img.shields.io/badge/original-29-2ea44f">
 </p>
 
 | | Group | What it's about |
@@ -265,8 +266,10 @@ How to think about a class of problem.
 |---|---|---|
 | **[Brief a cold reader](skills/principle-brief-a-cold-reader/SKILL.md)** 🆕 | A handoff is a brief someone with no context can execute, not a chat summary. | You stop mid-task, delegate, or move work to a fresh session. |
 | **[Budget the reviewers attention](skills/principle-budget-the-reviewers-attention/SKILL.md)** 🆕 | Spend the reviewer's attention only on what needs a human, and say how much it costs. | You open a PR or report too big for a person to read line by line. |
+| **[Delegate by shape](skills/principle-delegate-by-shape/SKILL.md)** 🆕 | Fan out independent, bulky or adversarial work; keep the rest in the main thread. | You are about to dispatch subagents, or are doing a many-part job alone. |
 | **[Enforce capabilities structurally](skills/principle-enforce-capabilities-structurally/SKILL.md)** 🆕 | Make forbidden actions impossible for the agent, not merely discouraged in its prompt. | You are about to tell an agent \"never do X\" in a prompt. |
 | **[Guard the context window](skills/principle-guard-the-context-window/SKILL.md)** | Every token has to earn its place. Send bulk output to subagents. | Large files, long outputs, or wide fan-out fill the context. |
+| **[Match the model to the role](skills/principle-match-the-model-to-the-role/SKILL.md)** 🆕 | Cheap models for specified bulk work, strong models for judgment, checked end to end. | You are picking a model for a subagent, a workflow step or an unattended loop. |
 | **[Never block on the human](skills/principle-never-block-on-the-human/SKILL.md)** | Do the reversible thing, show the result, and ask only about the irreversible. | You are about to ask “should I do X?” |
 | **[Outcome oriented execution](skills/principle-outcome-oriented-execution/SKILL.md)** | Converge on the target design. No throwaway compatibility shims. | Running a planned rewrite or migration in phases. |
 | **[Write it down once](skills/principle-write-it-down-once/SKILL.md)** 🆕 | A correction said twice goes in the project's standing notes, now. | The user says 'I've told you this' or repeats a fact from an earlier session. |
