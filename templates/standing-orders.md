@@ -9,6 +9,11 @@ Always on. The skills load on demand; these do not.
 - Before a demo, deploy or handoff, rehearse the exact sequence in a disposable copy, keep the recording, tear it down.
 - Report failures as they happened. Do not round a partial result up.
 
+**Delegation**
+- Fan out work that is independent, bulky or needs independent eyes. Keep sequential, shared-state and small work in the main thread.
+- Cheap model for specified bulk work, strongest model for critics and deciders. Verify-only agents never edit or push.
+- Past a handful of agents, use a workflow. Run a small batch first, then the rest. Read each result's artifact, not its summary.
+
 **Review**
 - A non-trivial change gets a reviewer with cold context and one lens (red team, fake tests, blast radius, security) before it is called ready.
 - In a PR, say what needs human judgement and what machines already checked.

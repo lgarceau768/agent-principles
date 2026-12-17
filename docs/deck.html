@@ -1,34 +1,107 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>agent-principles: verification is the scarce part</title>
+<title>agent-principles</title>
 <style>
-:root{--bg:#16181d;--fg:#f2efe8;--mut:#a8a496;--acc:#d97757}
-*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font:28px/1.45 Georgia,'Times New Roman',serif}
-section{display:none;height:100vh;padding:9vh 9vw;flex-direction:column;justify-content:center}
-section.on{display:flex}
-.k{font:600 .6em/1 -apple-system,Helvetica,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);margin-bottom:.8em}
-h1{font-size:2.3em;line-height:1.1;margin:0 0 .5em;font-weight:600}
-p,li{color:var(--fg);max-width:34em}li{margin:.35em 0}ul,ol{padding-left:1.1em}
-code,pre{font-family:ui-monospace,Menlo,monospace;font-size:.72em;color:#f4d6c8}
-pre{background:#0f1115;border-left:4px solid var(--acc);padding:.8em 1em;border-radius:6px;white-space:pre-wrap;overflow:auto;max-width:44em}
-pre.cmd{max-width:none;white-space:pre;font-size:.58em}
-.url{color:var(--mut);font-family:ui-monospace,Menlo,monospace;font-size:.7em}
-.n{position:fixed;right:2vw;bottom:2vh;color:var(--mut);font:14px -apple-system,sans-serif}
-</style></head><body>
-<section class="on"><div class="k">agent-principles</div><h1>Verification is the scarce part</h1><p>Skills your coding agent loads exactly when the work calls for them. Now one line on opencode.</p></section>
-<section><div class="k">The shift</div><h1>Code is cheap. Proof is not.</h1><ul><li>"Done" without running the real thing</li><li>A check that says <code>0 failures</code> and could not have failed</li><li>Setup steps tested only on the author's machine</li></ul></section>
-<section><div class="k">How it works</div><h1>Loaded on demand</h1><p>Each skill is one short <code>SKILL.md</code> whose description starts <b>"Apply when…"</b>.</p><p>Only that line is always in context. The body loads when the task matches.</p><pre>description: "Apply when a check reports clean
-and you are about to cite it as evidence…"</pre></section>
-<section><div class="k">Install</div><h1>One line on opencode</h1><pre class="cmd">curl -fsSL https://raw.githubusercontent.com/lgarceau768/agent-principles/main/install.sh \
-  | bash -s -- --standing-orders</pre><p>Then <code>ls ~/.config/opencode/skills</code>, or ask the agent what it has loaded. Re-run to update. <code>--uninstall</code> removes it.</p></section>
-<section><div class="k">Demo</div><h1>Make the agent prove it</h1><ol><li><b>Prove it works</b>: a guard test must be seen failing first</li><li><b>Verify the verifier</b>: a known-bad input through the same check</li><li><b>Rehearse the live run</b>: script, disposable copy, recording, teardown</li></ol></section>
-<section><div class="k">Stop repeating yourself</div><h1>Say it once</h1><ul><li><b>Standing orders</b>: the few rules that are always on</li><li><b>Write it down once</b>: a restated fact lands in the project notes, same turn</li><li><b>Encode lessons in structure</b>: if it can be a check, make it one</li></ul></section>
-<section><div class="k">Next</div><h1>Make it yours</h1><p>Three new skills this round: <b>rehearse the live run</b>, <b>verify from a clean room</b>, <b>write it down once</b>.</p><p>Add your own: one folder, one <code>SKILL.md</code>, <code>node scripts/lint.mjs</code>.</p><p class="url">github.com/lgarceau768/agent-principles</p></section>
-<div class="n" id="n"></div>
-<script>
-const s=[...document.querySelectorAll('section')];let i=0;
-const show=n=>{i=Math.max(0,Math.min(s.length-1,n));s.forEach((x,j)=>x.classList.toggle('on',j===i));document.getElementById('n').textContent=(i+1)+' / '+s.length;history.replaceState(null,'','#'+(i+1))};
+:root{--bg:#0e1014;--fg:#f4f1ea;--mut:#9a9a94;--o:#ff8a5c;--t:#3ddbc0;--v:#a78bfa;--y:#ffd166}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font:26px/1.4 -apple-system,'Inter','Segoe UI',Helvetica,sans-serif;overflow:hidden}
+.bg{position:fixed;inset:0;background:radial-gradient(60vw 60vw at 85% -10%,#ff8a5c33,transparent 60%),radial-gradient(50vw 50vw at -10% 110%,#3ddbc028,transparent 60%),radial-gradient(40vw 40vw at 50% 50%,#a78bfa14,transparent 70%)}
+section{position:absolute;inset:0;padding:8vh 7vw;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateY(24px);pointer-events:none;transition:opacity .5s,transform .5s}
+section.on{opacity:1;transform:none;pointer-events:auto}
+.k{font:700 .52em/1 ui-monospace,Menlo,monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--o);margin-bottom:1em}
+h1{font-size:2.6em;line-height:1.05;margin:0 0 .35em;font-weight:800;letter-spacing:-.02em}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--o),var(--y));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);font-size:.8em;max-width:30em;margin:0}
+.chips{display:flex;gap:.6em;margin-top:1.6em;flex-wrap:wrap}
+.chip{border:1px solid #ffffff2a;background:#ffffff0d;border-radius:99px;padding:.3em .9em;font-size:.7em;backdrop-filter:blur(6px)}
+.chip b{color:var(--c,var(--o))}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1em;margin-top:.6em}
+.card{background:linear-gradient(160deg,#ffffff12,#ffffff05);border:1px solid #ffffff1f;border-radius:20px;padding:1.1em 1em 1em;color:var(--c);box-shadow:0 10px 40px #0006}
+.card h3{margin:.5em 0 .2em;font-size:1em;color:var(--fg)}
+.card p{margin:0 0 .8em;font-size:.62em;color:var(--mut);line-height:1.35}
+.sk{display:flex;flex-direction:column;gap:.3em}
+.sk span{font:.5em/1.2 ui-monospace,Menlo,monospace;color:var(--c);background:#ffffff0c;border-radius:6px;padding:.3em .5em}
+.flow{display:flex;align-items:stretch;gap:0;margin:.8em 0 0}
+.node{flex:1;background:#ffffff0d;border:1px solid #ffffff22;border-radius:16px;padding:.8em .9em;font-size:.62em;line-height:1.3;position:relative}
+.node b{display:block;font-size:1.15em;margin-bottom:.25em;color:var(--c)}
+.node code{font:.85em ui-monospace,Menlo,monospace;color:var(--y)}
+.arrow{align-self:center;color:var(--mut);font-size:1.1em;padding:0 .35em}
+.note{margin-top:1.4em;font-size:.62em;color:var(--mut)}
+.note b{color:var(--t)}
+.term{background:#07080b;border:1px solid #ffffff22;border-radius:14px;box-shadow:0 20px 60px #000a;max-width:60em;overflow:hidden}
+.term .bar{display:flex;gap:.45em;padding:.7em .9em;background:#ffffff0a}
+.term .bar i{width:.65em;height:.65em;border-radius:50%;background:#ff5f57}.term .bar i:nth-child(2){background:#febc2e}.term .bar i:nth-child(3){background:#28c840}
+.term pre{margin:0;padding:1em 1.2em 1.3em;font:.52em/1.6 ui-monospace,Menlo,monospace;color:#e8e6df;white-space:pre}
+.term .p{color:var(--t)}.term .m{color:var(--mut)}.term .o{color:var(--o)}
+.stats{display:flex;gap:2.2em;margin-top:1.5em}
+.stat b{display:block;font-size:1.7em;font-weight:800;color:var(--c);line-height:1}.stat span{font-size:.6em;color:var(--mut)}
+.prompts{display:grid;gap:.8em;margin-top:.4em;max-width:46em}
+.pr{display:flex;gap:.9em;align-items:center;background:#ffffff0d;border:1px solid #ffffff1f;border-left:4px solid var(--c);border-radius:12px;padding:.65em 1em;font-size:.6em}
+.pr code{font:1em ui-monospace,Menlo,monospace;color:var(--c);white-space:nowrap}
+.pr span{color:var(--mut)}
+.url{margin-top:1.6em;font:.62em ui-monospace,Menlo,monospace;color:var(--o)}
+.dots{position:fixed;left:50%;bottom:3vh;transform:translateX(-50%);display:flex;gap:.6em}
+.dots i{width:.5em;height:.5em;border-radius:50%;background:#ffffff33;transition:.3s}.dots i.on{background:var(--o);width:1.6em;border-radius:99px}
+</style></head><body><div class="bg"></div>
+
+<section class="on">
+  <div class="k">agent-principles</div>
+  <h1>Writing code is cheap.<br><em>Knowing it works</em> is not.</h1>
+  <p class="sub">61 short skills your coding agent loads exactly when the work calls for them. One line to install on opencode.</p>
+  <div class="chips"><span class="chip" style="--c:var(--t)"><b>Prove</b> it</span><span class="chip" style="--c:var(--y)"><b>Rehearse</b> it</span><span class="chip" style="--c:var(--v)"><b>Delegate</b> it</span><span class="chip" style="--c:var(--o)"><b>Say it</b> once</span></div>
+</section>
+
+<section>
+  <div class="k">Four habits</div>
+  <h1>What the agent does <em>differently</em></h1>
+  <div class="cards">
+    <div class="card" style="--c:var(--t)"><svg viewBox="0 0 48 48" width="56" height="56" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 25l10 10L40 13" /></svg><h3>Prove it</h3><p>Run the real thing. Show the check can fail before you trust it.</p><div class="sk"><span>prove-it-works</span><span>verify-the-verifier</span><span>verify-from-a-clean-room</span></div></div>
+    <div class="card" style="--c:var(--y)"><svg viewBox="0 0 48 48" width="56" height="56" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 24a14 14 0 0 1 24-9l5 5M38 24a14 14 0 0 1-24 9l-5-5"/><path d="M39 10v10H29M9 38V28h10"/></svg><h3>Rehearse it</h3><p>Run the live sequence once in a disposable copy. Keep the recording.</p><div class="sk"><span>rehearse-the-live-run</span><span>independent-adversarial-review</span></div></div>
+    <div class="card" style="--c:var(--v)"><svg viewBox="0 0 48 48" width="56" height="56" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="10" r="4"/><circle cx="11" cy="38" r="4"/><circle cx="24" cy="38" r="4"/><circle cx="37" cy="38" r="4"/><path d="M24 14v8M24 22L11 34M24 22v12M24 22l13 12"/></svg><h3>Delegate it</h3><p>Fan out independent or bulky work. Cheap models build, strong models judge.</p><div class="sk"><span>delegate-by-shape</span><span>match-the-model-to-the-role</span></div></div>
+    <div class="card" style="--c:var(--o)"><svg viewBox="0 0 48 48" width="56" height="56" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 38l2-9L33 10l5 5-19 19-7 4z"/><path d="M29 14l5 5"/></svg><h3>Say it once</h3><p>A repeated correction becomes a standing note, or better, a check.</p><div class="sk"><span>write-it-down-once</span><span>encode-lessons-in-structure</span></div></div>
+  </div>
+</section>
+
+<section>
+  <div class="k">How it works</div>
+  <h1>Loaded on demand, <em>not all the time</em></h1>
+  <div class="flow">
+    <div class="node" style="--c:var(--t)"><b>1 · Your task</b>“Add a guard so the discount can't pass 100%.”</div><div class="arrow">→</div>
+    <div class="node" style="--c:var(--y)"><b>2 · Triggers</b>The agent sees one line per skill: <code>Apply when…</code></div><div class="arrow">→</div>
+    <div class="node" style="--c:var(--v)"><b>3 · Match</b>“…you are about to say <code>done</code>.”</div><div class="arrow">→</div>
+    <div class="node" style="--c:var(--o)"><b>4 · Load</b>Only that one <code>SKILL.md</code> enters context.</div>
+  </div>
+  <p class="note"><b>Result:</b> small context, advice that arrives at the right moment. Plain Markdown, no plugin runtime.</p>
+</section>
+
+<section>
+  <div class="k">Install</div>
+  <h1>One line. <em>Zero config.</em></h1>
+  <div class="term"><div class="bar"><i></i><i></i><i></i></div><pre><span class="p">$</span> curl -fsSL https://raw.githubusercontent.com/lgarceau768/agent-principles/main/install.sh \
+    | bash -s -- --standing-orders
+<span class="m">install: ~/.config/opencode/skills</span>
+<span class="m">standing orders: ~/.config/opencode/AGENTS.md</span>
+<span class="o">done: 61 skill links</span></pre></div>
+  <div class="stats"><div class="stat" style="--c:var(--t)"><b>1</b><span>command</span></div><div class="stat" style="--c:var(--y)"><b>61</b><span>skills</span></div><div class="stat" style="--c:var(--v)"><b>3</b><span>hosts: opencode, Claude Code, any Agent Skills</span></div></div>
+</section>
+
+<section>
+  <div class="k">Try it live</div>
+  <h1>Make it <em>prove</em> something</h1>
+  <div class="prompts">
+    <div class="pr" style="--c:var(--t)"><code>@principle-prove-it-works</code><span>Add a guard: discount never above 100%. Watch it break the code on purpose.</span></div>
+    <div class="pr" style="--c:var(--v)"><code>@principle-delegate-by-shape</code><span>Fix these 5 tickets. Does it fan out, or keep it local, and say why?</span></div>
+    <div class="pr" style="--c:var(--y)"><code>@principle-rehearse-the-live-run</code><span>Plan the rehearsal for tomorrow's demo.</span></div>
+  </div>
+  <div class="url">github.com/lgarceau768/agent-principles</div>
+</section>
+
+<div class="dots" id="d"></div>
+<script>(()=>{
+const s=[...document.querySelectorAll('section')],d=document.getElementById('d');let i=0;
+s.forEach(()=>d.appendChild(document.createElement('i')));
+const show=n=>{i=Math.max(0,Math.min(s.length-1,n));s.forEach((x,j)=>x.classList.toggle('on',j===i));[...d.children].forEach((x,j)=>x.classList.toggle('on',j===i));history.replaceState(null,'','#'+(i+1))};
 addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','Enter'].includes(e.key))show(i+1);else if(['ArrowLeft','PageUp','Backspace'].includes(e.key))show(i-1);else if(e.key==='f')document.documentElement.requestFullscreen?.()});
 addEventListener('click',()=>show(i+1));
 show((parseInt(location.hash.slice(1))||1)-1);
+})();
 </script></body></html>
