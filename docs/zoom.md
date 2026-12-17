@@ -26,9 +26,11 @@ your agent prove its work, and stop you repeating yourself while it does.
    ```bash
    export HOME=$(mktemp -d)
    curl -fsSL https://raw.githubusercontent.com/lgarceau768/agent-principles/main/install.sh | bash -s -- --standing-orders
-   opencode debug skill | grep -c '"name": "principle-'    # expect 51
+   ls ~/.config/opencode/skills | wc -l                       # expect 59
+   opencode debug skill > "$HOME/skills.json"                 # redirect to a file: piping truncates it
+   grep -c '"name": "principle-' "$HOME/skills.json"          # expect 51
    ```
-   If that count is off, fix the install before the call. It is the same check you will tell people to run.
+   If a count is off, fix the install before the call. Never run `opencode debug skill` on screen: it prints 230 KB of JSON.
 2. Open a throwaway project with a tiny function and a test (a discount calculator works well).
 3. Close anything with client names in it. Share one window, not the screen.
 4. Keep a recording of one clean pass of steps 1-3 as the fallback if the network or the model misbehaves.
@@ -42,7 +44,7 @@ curl -fsSL https://raw.githubusercontent.com/lgarceau768/agent-principles/main/i
 - It clones once and symlinks, so `git pull` or a re-run updates everything.
 - opencode already scans `~/.config/opencode/skills`, so there is no config to edit.
 - `--standing-orders` adds the always-on rules to `AGENTS.md` between markers. Your own text is untouched, and `--uninstall` removes it.
-- Prove it: `opencode debug skill` lists them, or ask the agent "which principle skills do you have?"
+- Prove it: `ls ~/.config/opencode/skills | wc -l` (59), then ask the agent "which principle skills do you have?"
 
 ## Demo prompts (in order)
 
