@@ -7,6 +7,7 @@
 [![lint](https://github.com/lgarceau768/agent-principles/actions/workflows/lint.yml/badge.svg)](https://github.com/lgarceau768/agent-principles/actions/workflows/lint.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-16181d?style=flat-square)](LICENSE)
 [![Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-16181d?style=flat-square)](https://agentskills.io)
+[![opencode](https://img.shields.io/badge/opencode-one%20line%20install-16181d?style=flat-square)](#-install)
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-d97757?style=flat-square&logo=claude&logoColor=white)](#-install)
 [![Dependencies: none](https://img.shields.io/badge/dependencies-none-3fb950?style=flat-square)](scripts/lint.mjs)
 
@@ -88,9 +89,51 @@ The marketplace holds two plugins. Install either, or both:
 > ("Apply when…"), so the agent loads a principle only when the task in front of
 > it matches. Your context stays small, and the advice arrives when it is relevant.
 
+### Verification is the scarce part
+
+Writing code is cheap now. Knowing it works is not. The ✅ [Verification](#-verification) group
+is the centre of this repo: prove the real artifact, show a check can fail before you trust it,
+rehearse the live run, test setup from a clean machine, and hand the reviewer a budget instead of
+a wall of diff. See the [Zoom walkthrough](docs/zoom.md) for a ten-minute tour.
+
 ## 🚀 Install
 
-**Claude Code, as a plugin** (recommended):
+**opencode** (one line, no plugin system needed):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/lgarceau768/agent-principles/main/install.sh | bash
+```
+
+That clones the repo to `~/.local/share/agent-principles` and links every skill into
+`~/.config/opencode/skills`, where opencode finds them on its own. Restart opencode, then
+ask it which skills it has. Run the same line again to update.
+
+Add the always-on rules too (the few that must not wait for a trigger, such as "done means
+you showed the output"). They go between markers in `~/.config/opencode/AGENTS.md`, and your
+own text there is left alone:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/lgarceau768/agent-principles/main/install.sh | bash -s -- --standing-orders
+```
+
+<details>
+<summary><b>More installer options</b></summary>
+
+| Flag | Effect |
+|---|---|
+| `--project` | Install into `./.opencode/skills` for this repo only. |
+| `--target claude` or `both` | Install into `~/.claude/skills` as well, or instead. |
+| `--copy` | Copy the folders instead of symlinking them. |
+| `--only principles` or `craft` | Install one of the two sets. |
+| `--list` | Show what would be installed and change nothing. |
+| `--uninstall` | Remove the skills and the standing-orders block. |
+
+Prefer to do it by hand? opencode also reads `~/.claude/skills` and `.claude/skills`, so the
+plain-skills copy below works for it unchanged.
+
+</details>
+
+**Claude Code, as a plugin:**
 
 ```text
 /plugin marketplace add lgarceau768/agent-principles
@@ -129,9 +172,9 @@ How to think about a class of problem.
 
 <!-- skills:begin -->
 <p>
-  <img alt="skills" src="https://img.shields.io/badge/skills-48-6f42c1">
+  <img alt="skills" src="https://img.shields.io/badge/skills-51-6f42c1">
   <img alt="derived from pstack" src="https://img.shields.io/badge/derived%20from-pstack%200.14%E2%80%930.15-555">
-  <img alt="original" src="https://img.shields.io/badge/original-24-2ea44f">
+  <img alt="original" src="https://img.shields.io/badge/original-27-2ea44f">
 </p>
 
 | | Group | What it's about |
@@ -190,8 +233,10 @@ How to think about a class of problem.
 | **[Independent adversarial review](skills/principle-independent-adversarial-review/SKILL.md)** 🆕 | Have reviewers who don't share your context each attack the change from one angle. | A change is done and you are about to call it ready. |
 | **[Prove it works](skills/principle-prove-it-works/SKILL.md)** | Check the real artifact, and show each guard test failing on purpose. | You are about to say “done”. |
 | **[Refute before you repeat](skills/principle-refute-before-you-repeat/SKILL.md)** 🆕 | A report is a pointer to evidence. Try to disprove it before you act on it or pass it on. | A short claim is about to drive a fix or go into a comment. |
+| **[Rehearse the live run](skills/principle-rehearse-the-live-run/SKILL.md)** 🆕 | Run the exact live sequence once, privately, and keep the recording. | A demo, deploy or handoff is coming and you have only tested the parts. |
 | **[Sequence verifiable units](skills/principle-sequence-verifiable-units/SKILL.md)** | Small steps that each end green, ordered so the history proves itself. | Running a sweep or migration, or stacking commits and PRs. |
 | **[Test behavior not implementation](skills/principle-test-behavior-not-implementation/SKILL.md)** | Assert what callers observe; survive refactors, fail on real breakage. | You write, change or decide whether to keep a test. |
+| **[Verify from a clean room](skills/principle-verify-from-a-clean-room/SKILL.md)** 🆕 | Test setup instructions on a machine that has none of your state. | You wrote install or setup steps and have only run them where you already work. |
 | **[Verify the verifier](skills/principle-verify-the-verifier/SKILL.md)** 🆕 | A clean result counts only after you've shown the check could fail. | A check says zero failures, nothing found, or fixed, and you're about to quote it. |
 
 ### 🛡️ Reliability and security
@@ -224,6 +269,7 @@ How to think about a class of problem.
 | **[Guard the context window](skills/principle-guard-the-context-window/SKILL.md)** | Every token has to earn its place. Send bulk output to subagents. | Large files, long outputs, or wide fan-out fill the context. |
 | **[Never block on the human](skills/principle-never-block-on-the-human/SKILL.md)** | Do the reversible thing, show the result, and ask only about the irreversible. | You are about to ask “should I do X?” |
 | **[Outcome oriented execution](skills/principle-outcome-oriented-execution/SKILL.md)** | Converge on the target design. No throwaway compatibility shims. | Running a planned rewrite or migration in phases. |
+| **[Write it down once](skills/principle-write-it-down-once/SKILL.md)** 🆕 | A correction said twice goes in the project's standing notes, now. | The user says 'I've told you this' or repeats a fact from an earlier session. |
 <!-- skills:end -->
 
 🆕 Original to this repository. Every other skill is derived from pstack (see
