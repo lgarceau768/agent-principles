@@ -393,25 +393,4 @@ CI runs the same check on every push and pull request.
 
 ---
 
-## 🏰 The household
-
-<sub>Every tool in the manor, and who keeps what.</sub>
-
-| | Staff | Keeps |
-|---|---|---|
-| 🎩 | [alfred](https://github.com/lgarceau768/alfred) · the Butler | every AI tool pointed at the right gateway and models |
-| 🤓 | [four·eyes](https://github.com/lgarceau768/four-eyes-review) · the Reader | a second pair of eyes on every pull request |
-| 🔦 | [snyk-round](https://github.com/lgarceau768/snyk-round-main) · the Night Watchman | the weekly dependency-fix rounds |
-| 🦇 | [sonar-round](https://github.com/lgarceau768/sonar-round) · the Bat | the SonarQube backlog, burned down by campaign |
-| 🧙 | [wiz-round](https://github.com/lgarceau768/wiz-round) · the House Wizard | Wiz findings, fixed and proven |
-| 🧭 | [test·scout](https://github.com/lgarceau768/test-scout) · the Scout | "how do I test this best?", answered with four eyes |
-| 🧑‍🍳 | [qip-data](https://github.com/lgarceau768/qip-data) · the Cook | lower-env test data, previewed before it's served |
-| 🧮 | [tool-metrics](https://github.com/lgarceau768/tool-metrics) · the Steward | the ledger of what every tool actually saved |
-| 📜 | [**agent-principles**](https://github.com/lgarceau768/agent-principles) · the Governess | the house rules every agent loads |
-| ☎️ | [qip-mcp-server](https://github.com/lgarceau768/qip-mcp-server) · the Operator | the switchboard between agents and the QIP workspace |
-| 👔 | [qip-agentic-tools](https://github.com/lgarceau768/qip-agentic-tools) · the Valet | each agent's skills and configs |
-| 🗺️ | [qip-ai](https://github.com/lgarceau768/qip-ai) · the Estate Map | how the QIP AI tooling fits together |
-| 🍎 | [household-report-card](https://github.com/lgarceau768/household-report-card) · the Schoolmaster | the household's monthly grade |
-| 🏹 | [mc-agents](https://github.com/lgarceau768/mc-agents) · the Gamekeeper | bug hunts on the far estate |
-
 <div align="center"><br><sub>📜 <i>"Do mind the rules on your way out."</i> 📜</sub></div>
