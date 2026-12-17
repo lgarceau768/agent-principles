@@ -38,7 +38,12 @@ case "$TARGET" in opencode|claude|both) ;; *) echo "--target must be opencode, c
 case "$ONLY" in all|principles|craft) ;; *) echo "--only must be principles or craft" >&2; exit 2 ;; esac
 
 # Use the checkout this script lives in, otherwise clone or update one.
-here="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")" 2>/dev/null && pwd || true)"
+# Only when running from a real file: piped from stdin there is no file, and the
+# current directory is never trusted as a source.
+here=""
+if [ -n "${BASH_SOURCE[0]:-}" ] && [ -f "${BASH_SOURCE[0]}" ]; then
+  here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+fi
 if [ -n "$here" ] && [ -d "$here/skills" ] && [ -d "$here/plugins/lstack-skills/skills" ]; then
   SRC="$here"
 else
@@ -87,6 +92,14 @@ else
 fi
 BEGIN="<!-- agent-principles:begin -->" END="<!-- agent-principles:end -->"
 
+# Write stdin over $1 through an exclusively created temp file, never over a symlink.
+replace_file() {
+  local f="$1" tmp
+  if [ -L "$f" ]; then echo "refusing to write through symlink: $f" >&2; cat >/dev/null; return 1; fi
+  tmp="$(mktemp "$(dirname "$f")/.agent-principles.XXXXXX")"
+  cat > "$tmp" && mv -f "$tmp" "$f"
+}
+
 strip_block() { # print file $1 without the marked block
   awk -v b="$BEGIN" -v e="$END" '$0==b{skip=1} !skip{print} $0==e{skip=0}' "$1"
 }
@@ -112,10 +125,10 @@ if [ "$ACTION" = uninstall ] || [ "$ORDERS" = yes ]; then
   for f in "${files[@]}"; do
     [ -f "$f" ] || { [ "$ACTION" = install ] || continue; }
     if [ "$ACTION" = uninstall ]; then
-      grep -qF "$BEGIN" "$f" && { strip_block "$f" > "$f.tmp" && mv -f "$f.tmp" "$f"; echo "removed standing orders: $f"; }
+      grep -qF "$BEGIN" "$f" && { strip_block "$f" | replace_file "$f"; echo "removed standing orders: $f"; }
     else
       mkdir -p "$(dirname "$f")"; touch "$f"
-      { strip_block "$f"; echo "$BEGIN"; cat "$SRC/templates/standing-orders.md"; echo "$END"; } > "$f.tmp" && mv -f "$f.tmp" "$f"
+      { strip_block "$f"; echo "$BEGIN"; cat "$SRC/templates/standing-orders.md"; echo "$END"; } | replace_file "$f"
       echo "standing orders: $f"
     fi
   done
